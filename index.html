@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards Interactivas - Comunicación Efectiva y Ética Profesional</title>
+    <style>
+        :root {
+            --iacc-green-dark: #007A33;
+            --iacc-green-main: #009639;
+            --iacc-green-light: #4CD964;
+            --iacc-green-bg: #E8F5E9;
+            --text-dark: #2C3E50;
+            --text-muted: #7F8C8D;
+            --bg-body: #F4F7F4;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition-speed: 0.6s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 4px solid var(--iacc-green-main);
+            padding-bottom: 15px;
+        }
+
+        header h1 {
+            color: var(--iacc-green-dark);
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .progress-bar-wrapper {
+            width: 100%;
+            height: 8px;
+            background-color: #E0E0E0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 5.26%;
+            background-color: var(--iacc-green-main);
+            transition: width 0.3s ease;
+        }
+
+        .flashcard-wrapper {
+            perspective: 1000px;
+            width: 100%;
+            height: 350px;
+            cursor: pointer;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform var(--transition-speed);
+            box-shadow: var(--card-shadow);
+            border-radius: 16px;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            border: 2px solid #E0E0E0;
+        }
+
+        .card-front {
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            border-left: 8px solid var(--iacc-green-main);
+        }
+
+        .card-back {
+            background-color: var(--iacc-green-bg);
+            color: var(--iacc-green-dark);
+            transform: rotateY(180deg);
+            border: 2px solid var(--iacc-green-main);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 20px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .card-front .card-tag {
+            background-color: #F0F4F1;
+            color: var(--iacc-green-main);
+        }
+
+        .card-back .card-tag {
+            background-color: var(--iacc-green-main);
+            color: #FFFFFF;
+        }
+
+        .card-text {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .card-back .card-text {
+            font-size: 18px;
+            font-weight: 500;
+            color: #1B3624;
+        }
+
+        .hint-text {
+            position: absolute;
+            bottom: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .controls-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            border: 2px solid #E0E0E0;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+        }
+
+        .btn:hover {
+            border-color: var(--iacc-green-main);
+            color: var(--iacc-green-main);
+            background-color: #FAFAFA;
+        }
+
+        .btn-primary {
+            background-color: var(--iacc-green-main);
+            color: #FFFFFF;
+            border-color: var(--iacc-green-main);
+            flex-grow: 1;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0, 150, 57, 0.15);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--iacc-green-dark);
+            border-color: var(--iacc-green-dark);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(0, 122, 51, 0.2);
+        }
+
+        .btn:disabled {
+            background-color: #E0E0E0;
+            border-color: #E0E0E0;
+            color: #95A5A6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .utility-buttons {
+            display: flex;
+            width: 100%;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        .keyboard-info {
+            margin-top: 25px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.6;
+            background: rgba(0,0,0,0.02);
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px dashed #E0E0E0;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .key-badge {
+            background: #fff;
+            border: 1px solid #CCC;
+            border-radius: 3px;
+            padding: 1px 5px;
+            font-family: monospace;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 600px) {
+            .flashcard-wrapper {
+                height: 400px;
+            }
+            .card-face {
+                padding: 20px;
+            }
+            .card-text {
+                font-size: 18px;
+            }
+            .card-back .card-text {
+                font-size: 16px;
+            }
+            .controls-container {
+                flex-wrap: wrap;
+            }
+            .btn {
+                width: 47%;
+                justify-content: center;
+            }
+            .btn-primary {
+                width: 100%;
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Flashcards Interactivas</h1>
+        <p>Asignatura: Comunicación Efectiva y Ética Profesional • Instituto Profesional IACC</p>
+    </header>
+
+    <main class="main-container">
+        
+        <div class="progress-container">
+            <div class="progress-header">
+                <span id="card-index-indicator">Tarjeta 1 de 19</span>
+                <span id="progress-percentage">5% Completado</span>
+            </div>
+            <div class="progress-bar-wrapper">
+                <div class="progress-bar" id="progress-bar-fill"></div>
+            </div>
+        </div>
+
+        <div class="flashcard-wrapper" id="card-wrapper" onclick="toggleFlip()">
+            <div class="flashcard" id="flashcard-core">
+                
+                <div class="card-face card-front">
+                    <span class="card-tag">Pregunta / Concepto</span>
+                    <div class="card-text" id="question-text">Cargando...</div>
+                    <div class="hint-text">
+                        <span>🔄 Haz clic en la tarjeta o presiona Espacio para voltear</span>
+                    </div>
+                </div>
+
+                <div class="card-face card-back">
+                    <span class="card-tag">Definición / Respuesta</span>
+                    <div class="card-text" id="answer-text">Cargando...</div>
+                    <div class="hint-text">
+                        <span>🔄 Haz clic de nuevo para regresar</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="controls-container">
+            <button class="btn" id="btn-prev" onclick="prevCard(event)" disabled>
+                ⬅️ Anterior
+            </button>
+            
+            <button class="btn btn-primary" id="btn-flip" onclick="toggleFlip(event)">
+                🔄 Voltear Tarjeta
+            </button>
+            
+            <button class="btn" id="btn-next" onclick="nextCard(event)">
+                Siguiente ➡️
+            </button>
+        </div>
+
+        <div class="utility-buttons">
+            <button class="btn btn-sm" onclick="shuffleCards(event)">🔀 Mezclar Orden</button>
+            <button class="btn btn-sm" onclick="resetDeck(event)">↩️ Reiniciar</button>
+        </div>
+
+        <div class="keyboard-info">
+            <strong>Atajos de teclado:</strong> Usa la barra <span class="key-badge">Espacio</span> para voltear la tarjeta. 
+            Usa las flechas <span class="key-badge">←</span> (Anterior) y <span class="key-badge">→</span> (Siguiente) para navegar rápidamente.
+        </div>
+
+    </main>
+
+    <script>
+        const originalData = [
+            {"id": 1, "question": "¿Cuál es el objetivo principal de la comunicación efectiva según una visión ética?", "answer": "Lograr un entendimiento compartido respetando siempre la dignidad de la otra persona."},
+            {"id": 2, "question": "Desde la perspectiva de la antropóloga Rita Segato, ¿qué debe rechazar la comunicación ética?", "answer": "La reproducción de la violencia simbólica que invisibiliza a determinados grupos sociales."},
+            {"id": 3, "question": "En el proceso comunicativo, ¿qué representa el elemento de la 'Agencia' en el emisor?", "answer": "La capacidad de hablar y utilizar herramientas críticas para desafiar sesgos y promover la equidad."},
+            {"id": 4, "question": "Concepto: Autoridad Comunicacional", "answer": "Legitimidad de la palabra basada en la asertividad y el respeto a la dignidad ajena."},
+            {"id": 5, "question": "¿Cómo se define la 'Agencia Comunicacional' en entornos laborales?", "answer": "Capacidad de usar la comunicación para desafiar barreras y promover el compromiso social."},
+            {"id": 6, "question": "¿Qué función cumple la 'Retroalimentación' desde una perspectiva de poder?", "answer": "Actúa como la respuesta que valida a la otra persona en el intercambio."},
+            {"id": 7, "question": "¿A qué tipo de barrera corresponde la inestabilidad de una conexión a internet en una reunión digital?", "answer": "Barrera física."},
+            {"id": 8, "question": "¿Qué caracteriza a una barrera semántica en el contexto laboral?", "answer": "La falta de un significado compartido de los signos o palabras entre emisor y receptor."},
+            {"id": 9, "question": "¿Cuál es la consecuencia de utilizar un lenguaje excesivamente técnico sin glosarios en una inducción?", "answer": "Dificulta la integración y el sentido de pertenencia de las personas no familiarizadas con la jerga."},
+            {"id": 10, "question": "¿Qué define a las barreras psicosociales en la comunicación?", "answer": "Obstáculos invisibles arraigados en sesgos y estereotipos que median la interpretación del mensaje."},
+            {"id": 11, "question": "Según Miranda Fricker, ¿qué implica practicar la 'justicia epistémica'?", "answer": "Reconocer a cada persona como agente capaz de generar conocimiento válido, sin importar su origen o género."},
+            {"id": 12, "question": "¿Qué busca desmontar la filósofa Diana Maffía mediante la comunicación?", "answer": "Los sesgos que niegan autoridad cognitiva a determinados grupos sociales."},
+            {"id": 13, "question": "¿Cuál es el primer paso sugerido para derribar los 'muros' o barreras de la comunicación?", "answer": "La autocrítica y la práctica de la escucha activa."},
+            {"id": 14, "question": "En la escucha activa, ¿qué significa 'suspender el juicio'?", "answer": "Silenciar la voz interna evaluadora para recibir la información pura sin filtros de estereotipos."},
+            {"id": 15, "question": "¿Por qué los prejuicios se consideran 'ruido cognitivo' durante la escucha?", "answer": "Porque hacen que el cerebro filtre el mensaje y solo retenga lo que confirma el prejuicio previo."},
+            {"id": 16, "question": "Al validar la emoción de quien habla, ¿qué es lo que realmente se está reconociendo?", "answer": "Que el sentimiento de la otra persona es real y digno de respeto, independientemente de estar de acuerdo."},
+            {"id": 17, "question": "¿Cuál es la utilidad técnica del parafraseo en una conversación profesional?", "answer": "Confirmar que el mensaje decodificado coincide con la intención del emisor, evitando malentendidos."},
+            {"id": 18, "question": "¿Cuáles son los tres momentos esenciales de una presentación oral profesional?", "answer": "Apertura, desarrollo y cierre."},
+            {"id": 19, "question": "¿Cuál es el objetivo principal de la 'Apertura' en una presentación?", "answer": "Captar la atención de la audiencia y establecer el propósito del mensaje."}
+        ];
+
+        let cards = [...originalData];
+        let currentIndex = 0;
+
+        const cardWrapper = document.getElementById('card-wrapper');
+        const flashcardCore = document.getElementById('flashcard-core');
+        const questionText = document.getElementById('question-text');
+        const answerText = document.getElementById('answer-text');
+        
+        const cardIndexIndicator = document.getElementById('card-index-indicator');
+        const progressPercentage = document.getElementById('progress-percentage');
+        const progressBarFill = document.getElementById('progress-bar-fill');
+        
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        function updateCardDisplay() {
+            flashcardCore.classList.remove('flipped');
+            
+            setTimeout(() => {
+                const currentCard = cards[currentIndex];
+                questionText.textContent = currentCard.question;
+                answerText.textContent = currentCard.answer;
+                
+                const totalCards = cards.length;
+                const currentNum = currentIndex + 1;
+                cardIndexIndicator.textContent = `Tarjeta ${currentNum} de ${totalCards}`;
+                
+                const percentage = Math.round((currentNum / totalCards) * 100);
+                progressPercentage.textContent = `${percentage}% Completado`;
+                progressBarFill.style.width = `${percentage}%`;
+                
+                btnPrev.disabled = (currentIndex === 0);
+                btnNext.disabled = (currentIndex === totalCards - 1);
+            }, 150);
+        }
+
+        function toggleFlip(event) {
+            if (event) event.stopPropagation();
+            flashcardCore.classList.toggle('flipped');
+        }
+
+        function nextCard(event) {
+            if (event) event.stopPropagation();
+            if (currentIndex < cards.length - 1) {
+                currentIndex++;
+                updateCardDisplay();
+            }
+        }
+
+        function prevCard(event) {
+            if (event) event.stopPropagation();
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCardDisplay();
+            }
+        }
+
+        function shuffleCards(event) {
+            if (event) event.stopPropagation();
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+            currentIndex = 0;
+            updateCardDisplay();
+            alert("🎯 Las tarjetas se han mezclado de forma aleatoria.");
+        }
+
+        function resetDeck(event) {
+            if (event) event.stopPropagation();
+            cards = [...originalData];
+            currentIndex = 0;
+            updateCardDisplay();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                toggleFlip();
+            } else if (e.key === 'ArrowRight' || e.key === 'Right') {
+                if (currentIndex < cards.length - 1) nextCard();
+            } else if (e.key === 'ArrowLeft' || e.key === 'Left') {
+                if (currentIndex > 0) prevCard();
+            }
+        });
+
+        window.onload = () => {
+            updateCardDisplay();
+        };
+    </script>
+</body>
+</html>
